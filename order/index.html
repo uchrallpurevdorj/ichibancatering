@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Захиалга өгөх — Ichiban Catering</title>
+<meta name="description" content="Ichiban Catering буфет захиалга: сет, хүний тоогоо сонгоод мэдээллээ бөглөөд 50% урьдчилгаагаа банкны аппаар төлнө. Төлбөр ормогц баталгаажуулалт Gmail-ээр очно.">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css?v=9">
+</head>
+<body>
+
+<header class="island" id="island">
+  <span class="island-glow" aria-hidden="true"></span>
+  <a class="logo" href="../" aria-label="Ichiban Catering нүүр"><img src="../assets/logo.png" alt="Ichiban Catering" width="120" height="52"></a>
+  <nav class="nav-links" aria-label="Үндсэн цэс">
+      <a href="../">Нүүр</a>
+      <a href="../#menu">Меню</a>
+      <a class="on" href="./">Захиалга</a>
+      <a href="../#about">Бидний тухай</a>
+  </nav>
+  <a class="btn btn-red btn-sm island-cta" href="#contact">Холбоо барих</a>
+  <button class="burger" aria-label="Цэс нээх" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<main class="wrap o-page">
+  <div class="o-head">
+    <div class="crumbs"><a href="../">Нүүр</a> &nbsp;/&nbsp; Захиалга</div>
+    <h1>Захиалга өгөх</h1>
+    <p>Гурван алхамд захиалгаа өгнө. Арга хэмжээнээс 48 цагийн өмнө захиална уу.</p>
+    <ol class="stepper" id="stepper">
+      <li class="on" data-s="1"><i>1</i><span>Сет, хүний тоо</span></li>
+      <hr>
+      <li data-s="2"><i>2</i><span>Дэлгэрэнгүй мэдээлэл</span></li>
+      <hr>
+      <li data-s="3"><i>3</i><span>Урьдчилгаа төлөх</span></li>
+    </ol>
+  </div>
+
+  <div class="o-grid">
+    <div class="o-main">
+      <!-- Step 1 -->
+      <section class="card" id="s1">
+        <h2>1. Сет сонгох</h2>
+        <p class="sub">Нэг хүний үнэ. Хоол, тоног төхөөрөмж, ажилтан багтсан.</p>
+        <div class="opts" role="radiogroup" aria-label="Сет">
+          <button type="button" class="opt on" data-set="1" role="radio" aria-checked="true">
+            <span class="opt-img"><img src="../assets/set1.jpg" alt=""><span class="opt-tag">SET 1</span><span class="opt-check" aria-hidden="true"></span></span>
+            <span class="opt-body">
+              <span class="opt-price">₮39,000<small>/ хүн</small></span>
+              <span class="opt-desc">Салат, 2 үндсэн хоол, хачир, амттан</span>
+              <span class="opt-meta">2 үндсэн хоол</span>
+            </span>
+          </button>
+          <button type="button" class="opt" data-set="2" role="radio" aria-checked="false">
+            <span class="opt-img"><img src="../assets/set2.jpg" alt=""><span class="opt-tag">SET 2</span><span class="opt-check" aria-hidden="true"></span></span>
+            <span class="opt-body">
+              <span class="opt-price">₮59,000<small>/ хүн</small></span>
+              <span class="opt-desc">Суши ролл, 3 үндсэн хоол, тарт</span>
+              <span class="opt-meta">3 үндсэн хоол</span>
+            </span>
+          </button>
+          <button type="button" class="opt" data-set="3" role="radio" aria-checked="false">
+            <span class="opt-img"><img src="../assets/set3.jpg" alt=""><span class="opt-tag">SET 3</span><span class="opt-check" aria-hidden="true"></span></span>
+            <span class="opt-body">
+              <span class="opt-price">₮79,000<small>/ хүн</small></span>
+              <span class="opt-desc">Хавирга, стейк, 4 үндсэн хоол, мусс</span>
+              <span class="opt-meta">4 үндсэн хоол</span>
+            </span>
+          </button>
+        </div>
+        <hr class="sep">
+        <h2>2. Хүний тоо</h2>
+        <p class="sub">15 хүнээс дээш захиалга авна.</p>
+        <div class="count-row">
+          <div class="counter">
+            <button type="button" class="minus" aria-label="Хасах">−</button>
+            <label class="sr" for="people">Хүний тоо</label>
+            <input id="people" type="number" inputmode="numeric" min="15" max="1000" value="50">
+            <button type="button" class="plus" aria-label="Нэмэх">+</button>
+          </div>
+          <div class="range">
+            <input id="peopleRange" type="range" min="15" max="300" value="50" aria-label="Хүний тоо гулсагч">
+            <div><span>15</span><span>300+</span></div>
+          </div>
+        </div>
+        <p class="err" id="peopleErr"></p>
+        <div class="note">Ширээ, сандал, бүтээлэг олон хүнтэй захиалгад багтана. Цөөн хүнтэй бол хүсвэл үнэгүй гаргана.</div>
+      </section>
+
+      <!-- Step 2: details -->
+      <section class="card locked" id="s2" aria-disabled="true">
+        <h2>Дэлгэрэнгүй мэдээлэл</h2>
+        <p class="sub">Мэдээллээ бөглөөд <b>захиалгын код</b> авна. Дараа нь 50% урьдчилгаагаа төлөхөд захиалга баталгаажиж, Gmail хаяг руу тань мэдэгдэл очно.</p>
+        <form class="form" id="orderForm" novalidate>
+          <div class="f"><label for="fName">Нэр</label><input id="fName" name="name" placeholder="Таны нэр" autocomplete="name" required></div>
+          <div class="f"><label for="fPhone">Утас</label><input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder="8888-8888" autocomplete="tel" required></div>
+          <div class="f full"><label for="fEmail">Gmail хаяг</label><input id="fEmail" name="email" type="email" inputmode="email" placeholder="tanii.ner@gmail.com" autocomplete="email" required><span class="hint">Төлбөр орсны дараа баталгаажуулах имэйл энэ хаяг руу очно.</span></div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="f"><label for="fDate">Огноо</label><input id="fDate" name="date" type="date" required></div>
+          <div class="f"><label for="fTime">Эхлэх цаг</label><input id="fTime" name="time" type="time" value="18:00" required></div>
+          <p class="f full hint" style="margin-top:-12px">Огноог өнөөдрөөс 48 цагийн дараахаас сонгоно.</p>
+          <div class="f full"><label for="fLoc">Байршил / хаяг</label><input id="fLoc" name="location" placeholder="Дүүрэг, хороо, байр, танхимын нэр" required></div>
+          <div class="f"><label for="fType">Арга хэмжээний төрөл</label>
+            <select id="fType" name="type" required>
+              <option value="">Сонгох</option>
+              <option>Шинэ жил</option><option>Хурим найр</option><option>Төрсөн өдөр</option><option>Одонгийн найр</option>
+              <option>Хурал зөвлөгөөн</option><option>Нээлтийн арга хэмжээ</option><option>Ойн арга хэмжээ</option><option>Амралт зугаалга</option><option>Бусад</option>
+            </select>
+          </div>
+          <div class="f"><span class="lbl">Ширээ, сандал хэрэгтэй юу?</span>
+            <div class="toggle" role="radiogroup" aria-label="Ширээ, сандал">
+              <button type="button" class="on" data-tables="Тийм" role="radio" aria-checked="true">Тийм</button>
+              <button type="button" data-tables="Үгүй" role="radio" aria-checked="false">Үгүй</button>
+            </div>
+          </div>
+          <div class="f full"><label for="fNote">Нэмэлт хүсэлт</label><textarea id="fNote" name="note" placeholder="Хоолны онцгой хүсэлт, харшил, бусад"></textarea></div>
+          <p class="err full" id="formErr" style="grid-column:1/-1;margin:0"></p>
+          <button class="btn btn-red" type="submit" id="sendBtn"><span>Код авах</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></button>
+        </form>
+      </section>
+
+      <!-- Step 3: deposit -->
+      <section class="card locked" id="s3" aria-disabled="true">
+        <h2>Урьдчилгаа төлөх</h2>
+        <div class="code-box">
+          <div><small>Таны захиалгын код</small><b id="oCode">——</b></div>
+          <p id="mailNote">Энэ кодоо хадгалж аваарай.</p>
+        </div>
+        <div class="pay-amt"><small>Шилжүүлэх дүн · 50% урьдчилгаа</small><b data-out="deposit">₮975,000</b></div>
+        <div class="qpay" id="qpayBox" hidden>
+          <div class="qpay-head"><small>Төлөх дүн · 50% урьдчилгаа</small><b class="qpay-amt" data-out="deposit">₮975,000</b><span>Банкаа сонгоход энэ дүн, гүйлгээний утга нь бөглөгдөөд апп нээгдэнэ. Та зөвхөн <em>Төлөх</em> дарна.</span></div>
+          <div class="banks" id="qpayBanks"></div>
+          <div class="qpay-qr"><img id="qpayQr" alt="QPay QR код"><div class="qr-txt"><b>Утасныхаа банкны аппаар уншуулна</b><ol><li>Банкны аппаа нээнэ</li><li>QR уншуулах товч дарна</li><li>Энэ кодыг уншуулаад <em>Төлөх</em> дарна</li></ol><small>Дүн, гүйлгээний утга автоматаар бөглөгдөнө.</small></div></div>
+          <p class="qpay-wait" id="qpayWait"><i></i>Төлбөр хүлээж байна… Төлсний дараа энэ хуудас автоматаар шинэчлэгдэнэ.</p>
+        </div>
+        <div class="manual" id="manualPay">
+        <div class="memo">
+          <small>Гүйлгээний утга <em>яг ингэж бичнэ</em></small>
+          <div><b id="oMemo">КОД Нэр Утас</b><button type="button" class="copy" id="memoCopy" data-copy="">Хуулах</button></div>
+          <span>Код, нэр, утасны дугаараа бичсэн гүйлгээг бид шууд таньж баталгаажуулна.</span>
+        </div>
+        <div class="pay-grid">
+          <div class="bank" id="bank"></div>
+          <div class="qr" id="qr"><div>QR код</div>Банкны апп-аар уншуулж төлнө</div>
+        </div>
+        <label class="chk"><input type="checkbox" id="paid"> Урьдчилгаагаа дээрх утгаар шилжүүлсэн</label>
+        <p class="err" id="payErr"></p>
+        <button class="btn btn-red" type="button" id="finishBtn" disabled>Захиалга дуусгах</button>
+        </div>
+      </section>
+
+      <!-- Done -->
+      <section class="card done-card" id="done" hidden>
+        <i>✓</i>
+        <h2 id="doneTitle">Захиалга хүлээн авлаа</h2>
+        <p id="doneText">Урьдчилгаа шалгагдсаны дараа бид тантай утсаар холбогдож захиалгыг баталгаажуулна. Захиалгын код: <b id="doneCode" style="color:var(--ink)"></b></p>
+        <p id="doneSum" style="color:var(--ink);font-weight:500"></p>
+        <a class="btn btn-line" href="tel:+97688029415">Залгах · 8802-9415</a>
+      </section>
+    </div>
+
+    <aside class="summary">
+      <div class="sum">
+        <h3>Таны захиалга</h3>
+        <div class="sum-set"><img data-out="img" src="../assets/set1.jpg" alt=""><div><b data-out="set">SET 1</b><small data-out="line">₮39,000 × 50 хүн</small></div></div>
+        <div class="rows">
+          <div>Нэг хүний үнэ <b data-out="unit">₮39,000</b></div>
+          <div>Хүний тоо <b data-out="people">50</b></div>
+          <div>Нийт дүн <b data-out="total">₮1,950,000</b></div>
+        </div>
+        <div class="dep"><small>Одоо төлөх · 50% урьдчилгаа</small><b data-out="deposit">₮975,000</b></div>
+        <p class="rest">Үлдэгдэл <span data-out="rest">₮975,000</span></p>
+        <button type="button" class="btn btn-red btn-block" id="next">Үргэлжлүүлэх →</button>
+        <p class="tiny">Урьдчилгаа орсны дараа захиалга баталгаажиж, Gmail-ээр мэдэгдэл очно.</p>
+      </div>
+      <div class="help">
+        <b>Тусламж хэрэгтэй юу?</b><span>Утсаар захиалах боломжтой</span><br>
+        <a href="tel:+97688029415">Залгах · 8802-9415</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="call">
+      <div>
+        <h2>Асуух зүйл байна уу?</h2>
+        <p>Утсаар залгаад захиалгаа шууд өгөх боломжтой.</p>
+      </div>
+      <div>
+        <div class="call-btns">
+          <a class="btn btn-red" href="tel:+97688029415"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4.5 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Залгах · 8802-9415</a>
+          <a class="btn btn-line" href="tel:+97677236060"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4.5 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Залгах · 7723-6060</a>
+        </div>
+        <p class="call-note">Утсан дээр дарахад дугаар автоматаар залгагдана</p>
+      </div>
+      <img class="leaf" src="../assets/leaf.png" alt="" aria-hidden="true">
+    </div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="../assets/logo.png" alt="Ichiban Catering" loading="lazy">
+        <p>Таны хүссэн газарт ресторан. Хоол, тоног төхөөрөмж, үйлчилгээ — нэг дор.</p>
+        <a class="fb" href="https://www.facebook.com/uurshop" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4A21 21 0 0 0 14.3 4c-2.3 0-3.8 1.4-3.8 3.9v2.6H8v3h2.5V21z"/></svg></a>
+      </div>
+      <div class="foot-col">
+        <h4>Цэс</h4>
+        <a href="../">Нүүр</a><a href="../#menu">Меню</a><a href="./">Захиалга</a><a href="../#about">Бидний тухай</a>
+      </div>
+      <div class="foot-col">
+        <h4>Холбоо барих</h4>
+        <a href="tel:+97688029415">8802-9415</a><a href="tel:+97677236060">7723-6060</a><span>Улаанбаатар хот</span>
+        <h4 class="mt">Сошиал</h4>
+        <a href="https://www.facebook.com/uurshop" target="_blank" rel="noopener">Facebook · Ichiban Catering</a>
+      </div>
+      <div class="foot-col foot-map">
+        <h4>Байршил</h4>
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?q=47.9240588,106.9050293&amp;z=16&amp;output=embed" title="Ichiban Catering байршил" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-label"><b>Ichiban Catering</b><span>Улаанбаатар хот</span></div>
+          <a class="map-open" href="https://maps.app.goo.gl/q9VcVSMGTBCnVhm5A" target="_blank" rel="noopener">Газрын зураг дээр нээх →</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ichiban Catering. Бүх эрх хуулиар хамгаалагдсан.</span>
+      <span>Кейтеринг үйлчилгээ · Улаанбаатар</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/config.js?v=4" defer></script>
+<script src="../js/order.js?v=8" defer></script>
+</body>
+</html>
