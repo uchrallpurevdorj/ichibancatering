@@ -78,6 +78,23 @@
   const nextBtn = $('#next');
   nextBtn.addEventListener('click', () => goStep(state.step === 1 ? 2 : state.step));
 
+  // Mobile: sticky deposit bar while on step 1 and the summary's button is off-screen
+  const mbar = $('#mbar');
+  if (mbar) {
+    let nextVisible = false;
+    const sync = () => {
+      const show = state.step === 1 && !nextVisible && $('#done').hidden && matchMedia('(max-width: 960px)').matches;
+      mbar.classList.toggle('show', show);
+      mbar.setAttribute('aria-hidden', !show);
+      $('#mbarBtn').tabIndex = show ? 0 : -1;
+    };
+    new IntersectionObserver(([e]) => { nextVisible = e.isIntersecting; sync(); }).observe(nextBtn);
+    $('#mbarBtn').addEventListener('click', () => { goStep(2); sync(); });
+    nextBtn.addEventListener('click', () => setTimeout(sync));
+    addEventListener('resize', sync);
+    window.__mbarSync = sync;
+  }
+
   // Bank details from config
   const B = CFG.BANK || {};
   const row = (label, val, copy) => `<div><span><small>${label}</small><b>${val}</b></span>${copy ? `<button type="button" class="copy" data-copy="${val}">Хуулах</button>` : ''}</div>`;

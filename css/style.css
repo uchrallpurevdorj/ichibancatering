@@ -233,7 +233,9 @@ section { position: relative; }
   .info-grid { grid-template-columns: 1fr 1fr; }
   .call { flex-direction: column; align-items: flex-start; padding: 32px 28px; }
   .o-grid { grid-template-columns: 1fr; }
-  .summary { position: static; order: -1; }
+  .o-grid { gap: 24px; }
+  .o-main, .summary { display: contents; }
+  #s1 { order: 1; } .sum { order: 2; } #s2 { order: 3; } #s3 { order: 4; } #done { order: 5; } .help { order: 6; }
   .card { padding: 28px 22px; }
 }
 @media (max-width: 600px) {
@@ -557,3 +559,13 @@ body { position: relative; }
 .qpay.desk .banks { display: none; }
 .qpay.desk .qpay-qr { gap: 28px; padding: 24px; background: #fff; border: 1px solid var(--line, #E8E4DC); }
 .qpay.desk .qpay-qr img { width: 240px; height: 240px; }
+
+/* v10 — mobile: sticky deposit bar while choosing the set */
+.mbar { display: none; }
+@media (max-width: 960px) {
+  .mbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 18px; background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.04); transform: translateY(140%); opacity: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; pointer-events: none; }
+  .mbar.show { transform: none; opacity: 1; pointer-events: auto; }
+  .mbar small { display: block; font-size: 11px; color: var(--orange); font-weight: 600; }
+  .mbar b { font-size: 20px; letter-spacing: -.02em; }
+  .mbar .btn { flex: none; height: 48px; padding: 0 20px; font-size: 15px; }
+}
