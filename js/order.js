@@ -144,7 +144,7 @@
   }
   // Тухайн өдрийн захиалгатай цаг, сул завсрууд
   function dayInfo(date) {
-    const taken = (book.list || []).filter(b => b.date === date).map(b => toMin(b.time)).filter(x => x !== null).sort((a, b) => a - b);
+    const taken = (book.list || []).filter(b => b.date === date).map(b => toMin(b.time)).filter((x, i, a) => x !== null && a.indexOf(x) === i).sort((a, b) => a - b);
     const G = book.gap * 60, DAY0 = 7 * 60, DAY1 = 22 * 60;  // 07:00–22:00 хооронд санал болгоно
     let wins = [[DAY0, DAY1]];
     taken.forEach(t => {
