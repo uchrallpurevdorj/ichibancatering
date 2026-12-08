@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../css/style.css?v=10">
+<link rel="stylesheet" href="../css/style.css?v=11">
 </head>
 <body>
 
@@ -112,7 +112,7 @@
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="f"><label for="fDate">Огноо</label><input id="fDate" name="date" type="date" required></div>
           <div class="f"><label for="fTime">Эхлэх цаг</label><input id="fTime" name="time" type="time" value="18:00" required></div>
-          <p class="f full hint" style="margin-top:-12px">Огноог өнөөдрөөс 48 цагийн дараахаас сонгоно.</p>
+          <div class="f full avail" id="avail" aria-live="polite" style="margin-top:-8px"><span>Огноо сонгоход тухайн өдрийн <b>сул цаг</b> энд харагдана. (Өнөөдрөөс 48 цагийн дараахаас)</span></div>
           <div class="f full"><label for="fLoc">Байршил / хаяг</label><input id="fLoc" name="location" placeholder="Дүүрэг, хороо, байр, танхимын нэр" required></div>
           <div class="f"><label for="fType">Арга хэмжээний төрөл</label>
             <select id="fType" name="type" required>
@@ -252,6 +252,6 @@
 <script src="../vendor/ScrollTrigger.min.js" defer></script>
 <script src="../js/main.js" defer></script>
 <script src="../js/config.js?v=4" defer></script>
-<script src="../js/order.js?v=9" defer></script>
+<script src="../js/order.js?v=10" defer></script>
 </body>
 </html>

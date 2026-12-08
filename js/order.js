@@ -129,6 +129,67 @@
     if (!d.ok) throw new Error(d.error || 'Алдаа');
     return d;
   }
+  // ---------- Сул цаг (давхар захиалгаас сэргийлэх) ----------
+  const avail = $('#avail');
+  const toMin = t => { const m = String(t || '').match(/(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
+  const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const book = { list: null, gap: 4, at: 0, p: null };
+  async function loadBusy(force) {
+    if (!CFG.API_URL) return;
+    if (!force && book.list && Date.now() - book.at < 60000) return;
+    if (book.p && !force) return book.p;
+    book.p = api({ action: 'busy' }).then(d => { book.list = d.busy || []; book.gap = d.gap || 4; book.at = Date.now(); })
+      .catch(err => console.warn('ICHIBAN busy', err)).finally(() => { book.p = null; });
+    return book.p;
+  }
+  // Тухайн өдрийн захиалгатай цаг, сул завсрууд
+  function dayInfo(date) {
+    const taken = (book.list || []).filter(b => b.date === date).map(b => toMin(b.time)).filter(x => x !== null).sort((a, b) => a - b);
+    const G = book.gap * 60, DAY0 = 7 * 60, DAY1 = 22 * 60;  // 07:00–22:00 хооронд санал болгоно
+    let wins = [[DAY0, DAY1]];
+    taken.forEach(t => {
+      wins = wins.flatMap(([a, b]) => [[a, Math.min(b, t - G)], [Math.max(a, t + G), b]]).filter(([a, b]) => b >= a);
+    });
+    return { taken, wins, G };
+  }
+  function clashes(date, time) {
+    const t = toMin(time); if (t === null) return [];
+    const { taken, G } = dayInfo(date);
+    return taken.filter(x => Math.abs(x - t) < G);
+  }
+  function renderAvail() {
+    if (!avail) return;
+    const date = fDate.value, time = fTime.value;
+    avail.className = 'f full avail';
+    if (!date) { avail.innerHTML = '<span>Огноо сонгоход тухайн өдрийн <b>сул цаг</b> энд харагдана. (Өнөөдрөөс 48 цагийн дараахаас)</span>'; return; }
+    if (!book.list) { avail.innerHTML = book.p ? '<span>Сул цагийг шалгаж байна…</span>' : '<span>Сул цагийг шалгаж чадсангүй — захиалга илгээхэд бид дахин шалгана.</span>'; return; }
+    const { taken, wins } = dayInfo(date);
+    const bad = clashes(date, time);
+    fTime.closest('.f').classList.toggle('bad', bad.length > 0);
+    if (!taken.length) { avail.classList.add('free'); avail.innerHTML = '✓ <b>Энэ өдөр бүх цаг сул байна.</b>'; return; }
+    const range = ([a, b]) => a === b ? hhmm(a) : `${hhmm(a)}–${hhmm(b)}`;
+    const chips = taken.map(t => `<span>${hhmm(t)}</span>`).join('');
+    const free = wins.length ? wins.map(w => `<button type="button" data-time="${hhmm(w[0])}">${range(w)}</button>`).join('') : '';
+    avail.classList.add(bad.length ? 'clash' : 'some');
+    avail.innerHTML = (bad.length
+      ? `<b>${time} цаг боломжгүй</b> — энэ өдөр ${bad.map(hhmm).join(', ')}-д өөр захиалга байгаа тул хооронд нь дор хаяж ${book.gap} цагийн зай хэрэгтэй.`
+      : `Энэ өдөр захиалгатай цаг байгаа ч таны сонгосон <b>${time || '—'}</b> цаг боломжтой ✓`) +
+      `<div style="margin-top:8px">Захиалгатай цаг:</div><div class="slots">${chips}</div>` +
+      (free ? `<div style="margin-top:8px">Боломжтой цаг:</div><div class="slots">${free}</div>` : '<div style="margin-top:8px"><b>Энэ өдөр сул цаг үлдээгүй.</b> Өөр өдөр сонгоно уу.</div>') +
+      `<div class="staff"><span><b>Яг энэ цаг танд заавал хэрэгтэй юу?</b> Ажилтантай холбогдвол нэмэлт баг гаргах боломжтой эсэхийг шалгаад хэлнэ.</span>` +
+      `<div><a href="tel:+97688029415">📞 8802-9415</a><a href="https://m.me/uurshop" target="_blank" rel="noopener">💬 Messenger</a></div></div>`;
+  }
+  if (avail) {
+    loadBusy();
+    const onDate = async () => { renderAvail(); await loadBusy(); renderAvail(); };
+    fDate.addEventListener('change', onDate); fDate.addEventListener('input', onDate);
+    fTime.addEventListener('change', renderAvail); fTime.addEventListener('input', renderAvail);
+    avail.addEventListener('click', e => {
+      const b = e.target.closest('button[data-time]'); if (!b) return;
+      fTime.value = b.dataset.time; renderAvail();
+    });
+  }
+
   const localCode = () => { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = 'IC'; for (let i = 0; i < 4; i++) s += c[Math.floor(Math.random() * c.length)]; return s; };
 
   // Step 2 submit → get code
@@ -151,6 +212,11 @@
       fDate.closest('.f').classList.add('bad'); bad.push(fDate);
       fErr.textContent = 'Арга хэмжээ одооноос дор хаяж 48 цагийн дараа байх ёстой.';
     }
+    if (fDate.value && fTime.value && clashes(fDate.value, fTime.value).length) {
+      fTime.closest('.f').classList.add('bad'); bad.push(fTime);
+      fErr.textContent = 'Сонгосон цаг өөр захиалгатай давхцаж байна. Доорх боломжтой цагаас сонгоно уу.';
+      renderAvail();
+    }
     if (bad.length) { if (!fErr.textContent) fErr.textContent = 'Улаанаар тэмдэглэсэн талбаруудыг бөглөнө үү.'; bad[0].focus(); return; }
     if (form.website.value) return; // bot
 
@@ -165,6 +231,13 @@
     let res;
     try { res = await api(data); }
     catch (err) {
+      if (err && err.message === 'busy') {
+        await loadBusy(true); renderAvail();
+        fErr.textContent = 'Уучлаарай, яг одоо энэ цагийг өөр хүн захиаллаа. Өөр цаг сонгох эсвэл 8802-9415 руу залгаж ажилтантай тохирно уу.';
+        fTime.closest('.f').classList.add('bad'); fTime.focus();
+        sendBtn.disabled = false; sendBtn.classList.remove('loading'); sendBtn.querySelector('span').textContent = 'Код авах';
+        return;
+      }
       fErr.textContent = 'Илгээж чадсангүй. Дахин оролдох эсвэл 8802-9415 руу залгана уу. (' + (err && err.message || err) + ')'; console.error('ICHIBAN API', err);
       sendBtn.disabled = false; sendBtn.classList.remove('loading'); sendBtn.querySelector('span').textContent = 'Код авах';
       return;

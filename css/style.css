@@ -569,3 +569,18 @@ body { position: relative; }
   .mbar b { font-size: 20px; letter-spacing: -.02em; }
   .mbar .btn { flex: none; height: 48px; padding: 0 20px; font-size: 15px; }
 }
+
+/* v11 — availability (давхардал) */
+.avail { display: block; font-size: 13px; line-height: 1.5; color: var(--mute); background: var(--washi); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.avail b { color: var(--ink); }
+.avail.free { background: #EEF6F0; border-color: #CFE6D6; color: #2F6B43; }
+.avail.some { background: var(--orange-l); border-color: #F3D2B4; color: #8A4B17; }
+.avail.clash { background: #FDECEA; border-color: #F5C2BC; color: #A3271C; }
+.avail .slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.avail .slots span { background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #A3271C; text-decoration: line-through; text-decoration-thickness: 1px; }
+.avail .slots button { border: 0; background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; color: #2F6B43; cursor: pointer; box-shadow: 0 0 0 1px #CFE6D6; }
+.avail .slots button:hover { background: #2F6B43; color: #fff; }
+.avail .staff { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(0,0,0,.12); color: var(--ink); }
+.avail .staff > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.avail .staff a { display: inline-flex; align-items: center; gap: 6px; background: var(--ink); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; text-decoration: none; }
+.avail .staff a + a { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
